@@ -4,24 +4,30 @@ const TrafficLightBadge = ({ currentStock, stockConfig, className = '' }) => {
     const { minStock = 0, safetyStock = 0 } = stockConfig || {};
 
     // Logic:
-    // Red if <= minStock
-    // Yellow if <= safetyStock (and > minStock implied by else-if order)
-    // Green otherwise (if defined safetyStock) - wait, if stock > safetyStock it is green.
+    // Red if <= minStock (Crítico)
+    // Yellow if <= safetyStock (Encomendar)
+    // Green otherwise (Stock OK)
 
-    let statusClass = 'bg-green-500 hover:bg-green-600';
+    let statusClass = 'bg-emerald-500';
     let label = 'Stock OK';
+    let dotClass = 'bg-emerald-300';
+    let shadowClass = 'shadow-emerald-500/30';
 
     if (currentStock <= minStock) {
-        statusClass = 'bg-red-500 hover:bg-red-600';
+        statusClass = 'bg-red-500';
+        dotClass = 'bg-red-300 animate-pulse';
+        shadowClass = 'shadow-red-500/40';
         label = 'Crítico';
     } else if (currentStock <= safetyStock) {
-        statusClass = 'bg-yellow-500 hover:bg-yellow-600';
+        statusClass = 'bg-amber-500';
+        dotClass = 'bg-amber-300';
+        shadowClass = 'shadow-amber-500/30';
         label = 'Encomendar';
     }
 
     return (
-        <div className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium text-white shadow-sm ${statusClass} ${className}`}>
-            <span className="w-2 h-2 mr-1.5 rounded-full bg-white opacity-75"></span>
+        <div className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-white shadow-lg ${statusClass} ${shadowClass} ${className}`}>
+            <span className={`w-2 h-2 rounded-full ${dotClass}`}></span>
             {label}
         </div>
     );

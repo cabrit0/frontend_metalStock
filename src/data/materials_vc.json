@@ -1,0 +1,27 @@
+[
+    {
+        "name": "Aço Suave (St37/C45)",
+        "vc_hss": 30,
+        "vc_carbide": 200
+    },
+    {
+        "name": "Aço Inox (304/316)",
+        "vc_hss": 15,
+        "vc_carbide": 100
+    },
+    {
+        "name": "Alumínio",
+        "vc_hss": 100,
+        "vc_carbide": 400
+    },
+    {
+        "name": "Latão",
+        "vc_hss": 60,
+        "vc_carbide": 250
+    },
+    {
+        "name": "Plástico (Acetal/Nylon)",
+        "vc_hss": 80,
+        "vc_carbide": 300
+    }
+]

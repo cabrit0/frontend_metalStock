@@ -1,0 +1,117 @@
+[
+    {
+        "type": "Métrica Grossa (ISO)",
+        "data": [
+            {
+                "name": "M3",
+                "pitch": 0.5,
+                "drill": 2.5
+            },
+            {
+                "name": "M4",
+                "pitch": 0.7,
+                "drill": 3.3
+            },
+            {
+                "name": "M5",
+                "pitch": 0.8,
+                "drill": 4.2
+            },
+            {
+                "name": "M6",
+                "pitch": 1.0,
+                "drill": 5.0
+            },
+            {
+                "name": "M8",
+                "pitch": 1.25,
+                "drill": 6.8
+            },
+            {
+                "name": "M10",
+                "pitch": 1.5,
+                "drill": 8.5
+            },
+            {
+                "name": "M12",
+                "pitch": 1.75,
+                "drill": 10.2
+            },
+            {
+                "name": "M14",
+                "pitch": 2.0,
+                "drill": 12.0
+            },
+            {
+                "name": "M16",
+                "pitch": 2.0,
+                "drill": 14.0
+            },
+            {
+                "name": "M20",
+                "pitch": 2.5,
+                "drill": 17.5
+            }
+        ]
+    },
+    {
+        "type": "Métrica Fina",
+        "data": [
+            {
+                "name": "M10 x 1.0",
+                "pitch": 1.0,
+                "drill": 9.0
+            },
+            {
+                "name": "M12 x 1.5",
+                "pitch": 1.5,
+                "drill": 10.5
+            },
+            {
+                "name": "M14 x 1.5",
+                "pitch": 1.5,
+                "drill": 12.5
+            },
+            {
+                "name": "M16 x 1.5",
+                "pitch": 1.5,
+                "drill": 14.5
+            }
+        ]
+    },
+    {
+        "type": "BSP (Gás)",
+        "data": [
+            {
+                "name": "G 1/8\"",
+                "tpi": 28,
+                "drill": 8.8
+            },
+            {
+                "name": "G 1/4\"",
+                "tpi": 19,
+                "drill": 11.8
+            },
+            {
+                "name": "G 3/8\"",
+                "tpi": 19,
+                "drill": 15.25
+            },
+            {
+                "name": "G 1/2\"",
+                "tpi": 14,
+                "drill": 19.0
+            },
+            {
+                "name": "G 3/4\"",
+                "tpi": 14,
+                "drill": 24.5
+            },
+            {
+                "name": "G 1\"",
+                "tpi": 11,
+                "drill": 30.75
+            }
+        ]
+    }
+]

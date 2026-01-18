@@ -1,98 +1,99 @@
 import React from 'react';
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '../ui/card'; // Adjusted path based on structure
-import { weightToMeters, getWeight, DENSITIES } from '../../utils/metalMath';
+import { Card, CardHeader, CardTitle, CardContent } from '../ui/card';
+import { weightToMeters, DENSITIES } from '../../utils/metalMath';
+import TrafficLightBadge from './TrafficLightBadge';
+import { Circle, Square, Hexagon, Package } from 'lucide-react';
 
-const ProductCard = ({ product, totalStock = 0 }) => {
-    const {
-        code,
-        description,
-        shape,
-        dimensions,
-        density,
-        materialType,
-        stockConfig,
-    } = product;
+const ProductCard = ({ product }) => {
+    // Get shape icon component
+    const getShapeIcon = (shape) => {
+        if (!shape) return Package;
+        const s = shape.toLowerCase();
+        if (s.includes('round') || s.includes('redondo')) return Circle;
+        if (s.includes('square') || s.includes('quadrado')) return Square;
+        if (s.includes('hex')) return Hexagon;
+        return Package;
+    };
 
-    const unit = stockConfig?.unit || 'kg';
+    // Calculate meters from kg
+    const getMeters = (wt, den, dim) => {
+        try {
+            return weightToMeters(wt, dim?.d || 0, den || DENSITIES.steel);
+        } catch { return 0; }
+    };
 
-    // Calculate Dual Display values
+    // Calculate display values
+    const unit = product.stockConfig?.unit || 'kg';
     let displayKg = 0;
     let displayMeters = 0;
 
-    // Helper to ensure valid numeric display
-    const formatNumber = (num) => {
-        return num ? num.toLocaleString('pt-PT', { maximumFractionDigits: 2 }) : '0';
-    };
-
     if (unit === 'kg') {
-        displayKg = totalStock;
-        // Calculate meters if possible
-        if (shape === 'round' && dimensions?.d) {
-            // weightToMeters expects density. If product.density is missing, try DENSITIES table
-            const effDensity = density || DENSITIES[materialType] || DENSITIES.steel;
-            displayMeters = weightToMeters(totalStock, dimensions.d, effDensity);
-        } else {
-            // Fallback or other shapes logic could go here. 
-            // For now, if we can't easily convert, we might show '-' or user implementation
-            // But let's try to reverse getWeight for other shapes if needed?
-            // Simpler to stick to round bars for the specific helper, or expand helper later.
-            displayMeters = 0;
-        }
+        displayKg = product.totalStock || 0;
+        displayMeters = getMeters(product.totalStock, product.density, product.dimensions);
     } else if (unit === 'm') {
-        displayMeters = totalStock;
-        // Calculate Kg
-        try {
-            const weight = getWeight({
-                shape,
-                dimensions,
-                lengthMm: totalStock * 1000,
-                density,
-                materialType
-            });
-            displayKg = weight;
-        } catch (e) {
-            console.warn("Calculation error", e);
-        }
+        displayMeters = product.totalStock || 0;
+        displayKg = 0; // Would need reverse calculation
     } else {
-        // 'un' or other
-        displayKg = 0;// Meaningless for 'un'? Or maybe multiply by weight per unit?
-        // If we knew weight per unit, we could show total Kg. 
-        // Assuming 'un' implies discrete items that might have fixed weight.
-        // But for now, we leave 0 if not logical.
+        // 'un' - units
+        displayKg = product.totalStock || 0;
+        displayMeters = 0;
     }
 
+    const formatNumber = (num) => num ? num.toLocaleString('pt-PT', { maximumFractionDigits: 2 }) : '0';
+
+    const ShapeIcon = getShapeIcon(product.shape);
+
     return (
-        <Card className="w-full shadow-md hover:shadow-lg transition-shadow">
-            <CardHeader className="pb-2">
-                <div className="flex justify-between items-start">
-                    <div>
-                        <CardTitle className="text-xl font-bold">{code}</CardTitle>
-                        <CardDescription className="text-sm text-gray-500 mt-1">{description}</CardDescription>
+        <Card className="hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 border-slate-200 dark:border-slate-800 group overflow-hidden relative bg-white dark:bg-slate-900 cursor-pointer">
+            {/* Hover Accent Line */}
+            <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></div>
+
+            <CardHeader className="pb-3 relative z-10">
+                <div className="flex justify-between items-start gap-3">
+                    <div className="space-y-1 flex-1 min-w-0">
+                        <CardTitle className="text-xl font-bold tracking-tight text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors truncate">
+                            {product.code}
+                        </CardTitle>
+                        <p className="text-sm text-slate-500 dark:text-slate-400 line-clamp-1">{product.description}</p>
                     </div>
-                    {/* Placeholder for Traffic Light Badge (Phase 2.2) */}
-                    <div className={`h-4 w-4 rounded-full ${totalStock > (stockConfig?.minStock || 0) ? 'bg-green-500' : 'bg-red-500'}`}></div>
+                    <TrafficLightBadge
+                        currentStock={product.totalStock}
+                        stockConfig={product.stockConfig}
+                        className="shrink-0"
+                    />
                 </div>
             </CardHeader>
 
-            <CardContent>
-                <div className="flex flex-row justify-between items-center mt-4 p-4 bg-gray-50 rounded-lg dark:bg-gray-800">
-                    <div className="text-center">
-                        <p className="text-xs text-gray-500 uppercase font-semibold">Stock (Kg)</p>
-                        <p className="text-2xl font-bold text-gray-900 dark:text-gray-100">{formatNumber(displayKg)} <span className="text-sm font-normal">kg</span></p>
-                    </div>
+            <CardContent className="pt-0 relative z-10">
+                {/* DUAL STOCK DISPLAY - PREMIUM INDUSTRIAL STYLE */}
+                <div className="bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-800 dark:to-slate-900/50 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-inner">
+                    <div className="flex items-stretch justify-between gap-4">
+                        <div className="flex-1 text-center">
+                            <p className="text-[10px] uppercase font-bold text-slate-400 dark:text-slate-500 tracking-widest mb-2">Stock (Kg)</p>
+                            <p className="text-3xl font-black text-slate-900 dark:text-white tracking-tight leading-none">
+                                {formatNumber(displayKg)}
+                            </p>
+                            <p className="text-xs font-semibold text-slate-400 dark:text-slate-500 mt-1">kg</p>
+                        </div>
 
-                    <div className="h-10 w-px bg-gray-300 mx-4"></div>
+                        <div className="w-px bg-slate-200 dark:bg-slate-700 self-stretch"></div>
 
-                    <div className="text-center">
-                        <p className="text-xs text-gray-500 uppercase font-semibold">Stock (m)</p>
-                        <p className="text-2xl font-bold text-gray-900 dark:text-gray-100">{formatNumber(displayMeters)} <span className="text-sm font-normal">m</span></p>
+                        <div className="flex-1 text-center">
+                            <p className="text-[10px] uppercase font-bold text-slate-400 dark:text-slate-500 tracking-widest mb-2">Stock (M)</p>
+                            <p className="text-3xl font-black text-slate-900 dark:text-white tracking-tight leading-none">
+                                {formatNumber(displayMeters)}
+                            </p>
+                            <p className="text-xs font-semibold text-slate-400 dark:text-slate-500 mt-1">metros</p>
+                        </div>
                     </div>
                 </div>
 
-                {/* Additional Info / dimensions could go here */}
-                <div className="mt-4 text-xs text-gray-400">
-                    {shape && <span className="capitalize">{shape}</span>}
-                    {dimensions?.d && <span> | Ø{dimensions.d}mm</span>}
+                {/* Shape & Dimensions Footer */}
+                <div className="mt-4 flex items-center justify-center gap-3 text-xs text-slate-400 dark:text-slate-500 font-medium bg-slate-50 dark:bg-slate-950 rounded-lg py-2 px-3 border border-slate-100 dark:border-slate-800">
+                    <ShapeIcon size={16} strokeWidth={2} className="text-slate-300 dark:text-slate-600" />
+                    <span className="uppercase tracking-wider text-slate-500 dark:text-slate-400">{product.shape || 'N/A'}</span>
+                    <span className="text-slate-200 dark:text-slate-700">•</span>
+                    <span className="font-mono text-slate-600 dark:text-slate-300">Ø{product.dimensions?.d || '?'}mm</span>
                 </div>
             </CardContent>
         </Card>
