@@ -3,8 +3,8 @@ import axios from 'axios';
 
 const AuthContext = createContext();
 
-// Configure axios defaults
-axios.defaults.baseURL = 'http://localhost:5000'; // Adjust as needed for PROD
+// Configure axios defaults - use environment variable or localhost for dev
+axios.defaults.baseURL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
 export const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(null);
